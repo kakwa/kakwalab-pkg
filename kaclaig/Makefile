@@ -21,7 +21,7 @@ LICENSE = MIT
 
 # go.mod requires Go 1.26; older distributions without GOTOOLCHAIN support
 # cannot bootstrap the toolchain from the network.
-SKIP = <=:deb:12 <=:ubu:22.04
+SKIP = <:el:9 <:deb:13 <:ubu:26.04
 
 # Allow network for Go module and toolchain downloads
 COWBUILD_BUILD_ADDITIONAL_ARGS = --use-network yes

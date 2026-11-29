@@ -20,13 +20,19 @@ export SUDO=sudo
 . /etc/os-release
 
 # Add the GPG key
+${SUDO} mkdir -p /etc/apt/keyrings
 wget -qO - https://kakwa.github.io/kakwalab-pkg/GPG-KEY.pub | \
-    gpg --dearmor | ${SUDO} tee /etc/apt/trusted.gpg.d/kakwalab-pkg.gpg
+    gpg --dearmor | ${SUDO} tee /etc/apt/keyrings/kakwalab-pkg.gpg > /dev/null
 
-# Add the repository
-echo "deb [arch=$(dpkg --print-architecture)] \
-https://kakwa.github.io/kakwalab-pkg/deb.${VERSION_CODENAME}.$(dpkg --print-architecture)/ \
-${VERSION_CODENAME} main" | ${SUDO} tee /etc/apt/sources.list.d/kakwalab-pkg.list
+# Add the repository (deb822 format)
+cat << EOF | ${SUDO} tee /etc/apt/sources.list.d/kakwalab-pkg.sources
+Types: deb
+URIs: https://kakwa.github.io/kakwalab-pkg/deb.${VERSION_CODENAME}.$(dpkg --print-architecture)/
+Suites: ${VERSION_CODENAME}
+Components: main
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/kakwalab-pkg.gpg
+EOF
 
 # update
 apt update
