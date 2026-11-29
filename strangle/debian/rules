@@ -35,8 +35,7 @@ override_dh_auto_clean:
 override_dh_auto_configure:
 
 override_dh_auto_build:
-	cd web && npm ci --no-audit --no-fund && npm run build
-	go build -ldflags="-s -w" -o strangle ./cmd/strangle
+	make
 
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
@@ -49,7 +48,7 @@ override_dh_auto_install:
 	mkdir -p $(DEST)/etc/strangle
 	mkdir -p $(DEST)/var/lib/strangle
 	mkdir -p $(DEST)/usr/share/doc/@NAME@/examples/demo
-	install -m 755 strangle $(DEST)/usr/bin/strangle
+	install -m 755 strangle $(DEST)/usr/bin/strangle-server
 	install -m 644 debian/config/server.yml $(DEST)/etc/strangle/server.yml
 	install -m 644 debian/config/collection.yml $(DEST)/etc/strangle/collection.yml
 	install -m 644 config/strangle.yml $(DEST)/usr/share/doc/@NAME@/examples/strangle.yml.example
