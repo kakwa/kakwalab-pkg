@@ -5,7 +5,7 @@ NAME = strangle-server
 VERSION = 0.0.0
 
 # Revision number
-RELEASE = 1
+RELEASE = 2
 
 # URL of the project
 URL = https://github.com/kakwa/strangle
@@ -20,7 +20,7 @@ DESCRIPTION = strangle applies Ansible playbooks on a schedule and reports resul
 LICENSE = GPLv3
 
 # Upstream git revision to build (no release tag for 0.0.0 yet)
-REVISION = 4e6ac63c12ef52b22b834769dfcc0e54d7b4a438
+REVISION = 53bb79095b9c1353b19873f5e99ddcfd6d29beee
 
 # Only build on EL 9+, Debian 13+ and Ubuntu 26.04+
 SKIP = <:el:9 <:deb:13 <:ubu:26.04
