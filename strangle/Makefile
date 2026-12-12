@@ -23,7 +23,7 @@ LICENSE = GPLv3
 REVISION = 1021dc287580b50c363b28c0fd9131c882510578
 
 # Only build on EL 9+, Debian 13+ and Ubuntu 26.04+
-SKIP = <:el:9 <:deb:13 <:ubu:26.04
+SKIP = >:el:0 <:deb:13 <:ubu:26.04
 
 # Allow network for Go module/toolchain and npm downloads
 COWBUILD_BUILD_ADDITIONAL_ARGS = --use-network yes
