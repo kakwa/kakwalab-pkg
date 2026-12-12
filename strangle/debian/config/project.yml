@@ -1,0 +1,18 @@
+# Ansible projects managed by strangle.
+# Loaded by strangle-server.service (-p /etc/strangle/project.yml).
+#
+# Each project is a directory containing its own strangle.yml with named
+# playbooks (inventory, schedule and options per playbook). Git-backed
+# projects are cloned into `path` and pinned to the tracked ref; checkouts
+# should live under /var/lib/strangle.
+#
+# Example:
+#
+# projects:
+#   - name: homelab
+#     path: /var/lib/strangle/homelab
+#     git:
+#       url: https://github.com/kakwa/home.tf.git
+#       branch: main
+
+projects: []

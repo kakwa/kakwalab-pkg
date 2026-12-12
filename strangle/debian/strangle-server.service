@@ -5,7 +5,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/strangle -s /etc/strangle/server.yml -c /etc/strangle/collection.yml
+ExecStart=/usr/bin/strangle-server serve -s /etc/strangle/server.yml -p /etc/strangle/project.yml
 Restart=on-failure
 RestartSec=5s
 
