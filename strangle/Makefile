@@ -20,7 +20,7 @@ DESCRIPTION = strangle applies Ansible playbooks on a schedule and reports resul
 LICENSE = GPLv3
 
 # Upstream git revision to build (no release tag for 0.0.0 yet)
-REVISION = 1021dc287580b50c363b28c0fd9131c882510578
+REVISION = 3dc007d2a1b2ee6c2aa81dd24e39fca82b7325bf
 
 # Only build on EL 9+, Debian 13+ and Ubuntu 26.04+
 SKIP = >:el:0 <:deb:13 <:ubu:26.04
