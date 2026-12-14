@@ -21,7 +21,7 @@ Depends: ${misc:Depends}, ${shlibs:Depends}, adduser, ansible, python3
 Description: @SUMMARY@
  @DESCRIPTION@
  .
- This package provides the strangle server, its worker subcommand, a systemd
- service running as the strangle user, configuration in /etc/strangle, example
- target configurations under /usr/share/doc/strangle-server/examples and a
- checkout directory in /var/lib/strangle.
+ This package provides the strangsible server, a systemd service running
+ as the strangsible user, configuration in /etc/strangsible, example
+ target configurations under /usr/share/doc/strangsible-server/examples and a
+ checkout directory in /var/lib/strangsible.

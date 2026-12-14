@@ -1,0 +1,5 @@
+strangsible-server (0.0.0-1) unstable; urgency=low
+
+  * Package strangsible-server 0.0.0 from git revision 05cbb03f57b01a0840441210fcb3908e3bcca555.
+
+ -- @MAINTAINER@ <@MAINTAINER_EMAIL@>  Mon, 14 Dec 2026 12:00:00 +0000

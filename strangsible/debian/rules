@@ -44,18 +44,18 @@ endif
 
 override_dh_auto_install:
 	mkdir -p $(DEST)/usr/bin
-	mkdir -p $(DEST)/etc/strangle
-	mkdir -p $(DEST)/var/lib/strangle
+	mkdir -p $(DEST)/etc/strangsible
+	mkdir -p $(DEST)/var/lib/strangsible
 	mkdir -p $(DEST)/usr/share/doc/@NAME@/examples
-	mkdir -p $(DEST)/usr/share/strangle/examples/demo
-	install -m 755 bin/strangle-server $(DEST)/usr/bin/strangle-server
-	install -m 644 debian/config/server.yml $(DEST)/etc/strangle/server.yml
-	install -m 664 debian/config/project.yml $(DEST)/etc/strangle/project.yml
+	mkdir -p $(DEST)/usr/share/strangsible/examples/demo
+	install -m 755 bin/strangsible-server $(DEST)/usr/bin/strangsible-server
+	install -m 644 debian/config/server.yml $(DEST)/etc/strangsible/server.yml
+	install -m 664 debian/config/project.yml $(DEST)/etc/strangsible/project.yml
 	install -m 664 config/project.demo.yml $(DEST)/usr/share/doc/@NAME@/examples/project.demo.yml.example
-	install -m 644 tests/demo/strangle.yml tests/demo/playbook.yml tests/demo/inventory.ini $(DEST)/usr/share/strangle/examples/demo/
+	install -m 644 tests/demo/.strangsible.yml tests/demo/playbook.yml tests/demo/inventory.ini $(DEST)/usr/share/strangsible/examples/demo/
 	install -m 666 config/server.sqlite.yml $(DEST)/usr/share/doc/@NAME@/examples/server.sqlite.yml.example
 
-# The systemd unit (debian/strangle-server.service) is installed by
+# The systemd unit (debian/strangsible-server.service) is installed by
 # dh_installsystemd into usr/lib/systemd/system; --no-enable/--no-start
 # keep it from being enabled or started on install/upgrade.
 override_dh_installsystemd:

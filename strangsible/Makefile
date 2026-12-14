@@ -1,36 +1,36 @@
 # Name of the package
-NAME = strangle-server
+NAME = strangsible-server
 
 # Version
 VERSION = 0.0.0
 
 # Revision number
-RELEASE = 3
+RELEASE = 1
 
 # URL of the project
-URL = https://github.com/kakwa/strangle
+URL = https://github.com/kakwa/strangsible
 
 # short summary of what the package provides
 SUMMARY = Scheduled Ansible playbook runner (HTTP API and web UI)
 
 # Long version of the summary
-DESCRIPTION = strangle applies Ansible playbooks on a schedule and reports results through an HTTP API and web UI. Playbooks run inside embedded CPython worker processes; run metadata, per-host recaps and per-task traces are kept in SQLite or PostgreSQL.
+DESCRIPTION = strangsible applies Ansible playbooks on a schedule and reports results through an HTTP API and web UI. Playbooks run inside embedded CPython worker processes; run metadata, per-host recaps and per-task traces are kept in SQLite or PostgreSQL.
 
 # License of the upstream project
 LICENSE = GPLv3
 
 # Upstream git revision to build (no release tag for 0.0.0 yet)
-REVISION = 3dc007d2a1b2ee6c2aa81dd24e39fca82b7325bf
+REVISION = 05cbb03f57b01a0840441210fcb3908e3bcca555
 
 # Only build on EL 9+, Debian 13+ and Ubuntu 26.04+
-SKIP = >:el:0 <:deb:13 <:ubu:26.04
+SKIP = <:el:9 <:deb:13 <:ubu:26.04
 
 # Allow network for Go module/toolchain and npm downloads
 COWBUILD_BUILD_ADDITIONAL_ARGS = --use-network yes
 MOCK_BUILD_ADDITIONAL_ARGS = --enable-network
 
 ###############################################################################
-# Source: strangle source tarball from a git revision
+# Source: strangsible source tarball from a git revision
 ###############################################################################
 
 # Including common rules and targets

@@ -1,28 +1,28 @@
 [Unit]
-Description=strangle - scheduled Ansible playbook runner
-Documentation=https://github.com/kakwa/strangle
+Description=strangsible - scheduled Ansible playbook runner
+Documentation=https://github.com/kakwa/strangsible
 After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/strangle-server serve -s /etc/strangle/server.yml -p /etc/strangle/project.yml
+ExecStart=/usr/bin/strangsible-server serve -s /etc/strangsible/server.yml -p /etc/strangsible/project.yml
 Restart=on-failure
 RestartSec=5s
 
-User=strangle
-Group=strangle
-StateDirectory=strangle
-WorkingDirectory=/var/lib/strangle
+User=strangsible
+Group=strangsible
+StateDirectory=strangsible
+WorkingDirectory=/var/lib/strangsible
 
 # The embedded CPython/Ansible interpreter needs a UTF-8 locale and a
 # writable home for its temporary directories.
 Environment=LANG=C.UTF-8
 Environment=LC_ALL=C.UTF-8
-Environment=HOME=/var/lib/strangle
+Environment=HOME=/var/lib/strangsible
 
 StandardOutput=journal
 StandardError=journal
-SyslogIdentifier=strangle
+SyslogIdentifier=strangsible
 
 PrivateTmp=true
 ProtectSystem=full

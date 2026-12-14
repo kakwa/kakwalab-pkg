@@ -1,0 +1,36 @@
+# The Ansible projects strangsible applies (project.yml).
+# Loaded by default; override with: strangsible-server -p /etc/strangsible/project.yml
+#
+# Each entry names a project and points at the directory of an Ansible
+# project, which must contain its own .strangsible.yml with the project's
+# named playbooks (each with its own inventory and options). Relative paths
+# resolve against this file's directory.
+#
+# A project may carry a `git` upstream: strangsible clones the repository
+# into `path` and pins it to the tracked ref (branch, tag or commit) on
+# startup and on every sync; checkouts should live under /var/lib/strangsible.
+# POST /api/v1/projects/{project}/hook re-syncs one project.
+#
+# Example:
+#
+# projects:
+#   - name: homelab
+#     path: /var/lib/strangsible/homelab
+#     git:
+#       url: https://github.com/kakwa/home.tf.git
+#       branch: main
+#       sync_interval: 15m        # optional: also pull on this interval
+#       ssh_key: homelab          # optional: name of an ssh_keys entry
+#     ssh_keys:
+#       - name: homelab
+#         private_key_file: /etc/strangsible/ssh/homelab.key
+
+# Optional root-level SSH settings shared by every project: host keys of
+# well-known git servers trusted up front (ed25519; verify fingerprints
+# against each provider's docs before pinning).
+# ssh:
+#   wellknown_host_keys:
+#     - host: github.com
+#       public_key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+
+projects: []

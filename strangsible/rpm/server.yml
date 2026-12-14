@@ -1,0 +1,135 @@
+# strangsible server configuration.
+# Loaded by default; override with: strangsible-server -s /etc/strangsible/server.yml
+# Full reference: https://kakwa.github.io/strangsible/ (server.yml reference).
+
+# API and UI listen address (default :8080).
+listen_addr: ":8080"
+
+# Serve the API and UI over HTTPS; cert_file and key_file are then required.
+# tls:
+#   enabled: true
+#   cert_file: /etc/strangsible/tls.crt
+#   key_file: /etc/strangsible/tls.key
+
+# Log level: debug, info, warn or error (default info); JSON logs on stderr.
+log_level: info
+
+# River job queue logs (default warn).
+river_logs:
+  level: warn
+
+# GORM SQL logs; debug logs every query (default warn).
+database_logs:
+  level: warn
+
+# Fallback cron schedule for playbooks that declare none (default "@every 15m").
+schedule: "@every 15m"
+
+# Worker processes spawned per project (default 1); each owns one embedded
+# Ansible interpreter, so more workers allow more concurrent runs.
+workers: 2
+
+# Runs, users, tokens, secrets and the job queue share this database.
+# postgres:// or postgresql:// selects PostgreSQL; anything else selects
+# SQLite (experimental, local/demo use only). Required.
+# Create the role and database first:
+#   CREATE ROLE strangsible LOGIN PASSWORD '<change-me>';
+#   CREATE DATABASE strangsible OWNER strangsible;
+database:
+  dsn: postgres://strangsible:<change-me>@127.0.0.1:5432/strangsible
+
+# Base64 AES key (16/24/32 bytes) protecting secret values and SSH private
+# keys at rest. Required: the server refuses to start without it.
+# Generate with: openssl rand -base64 32
+encryption:
+  key: <openssl rand -base64 32>
+
+# Local auth backend for API & UI (accounts created with
+# `strangsible-server user add`); LDAP and OAuth2/OIDC are also available.
+auth:
+  local:
+    enabled: true
+
+# Landlock worker isolation; enabled by default.
+sandbox:
+  enabled: true
+  # Extra read paths (beyond default /etc entries).
+  # read_allow:
+  #   - /opt/enterprise/stuff
+  #   - /etc/machine-id
+  # Extra write paths.
+  # write_allow:
+  #   - /var/cache/strangsible
+  # Extra executables (and their interpreters).
+  # exec_allow:
+  #   - /usr/bin/pvesh
+  #   - /usr/bin/perl
+
+# Worker sockets, scratch and runtime files; relative paths resolve against
+# this file's directory (default "workdir" beside it).
+workdir: /var/lib/strangsible/workdir
+
+# Base URL of the API problem (RFC 9457) error documentation (default: the
+# upstream docs/999-problems.md).
+# problem_docs_url: https://github.com/kakwa/strangsible/blob/main/docs/999-problems.md
+
+# Run-history pruning: off until the block is set; unset limits default to
+# 180d / 10000 and a negative value (-1h / -1) means never clean.
+# retention:
+#   interval: 1h        # pruning job cadence
+#   max_age: 720h       # 30 days
+#   max_count: 1000     # newest runs per project
+
+# Stale-host cleanup: off until the block is set; hosts gone from the
+# inventory snapshots are removed once unseen for the delay (default 30d).
+# host_cleanup:
+#   interval: 1h        # pruning job cadence
+#   delay: 720h         # 30 days
+
+# Optional Vault/OpenBao KV v2 backend for vault-type secrets (read-only;
+# active when addr is set). The AppRole must read the used KV paths.
+# vault:
+#   addr: https://vault.example.com   # required
+#   namespace: ""                     # optional
+#   kv: secret                        # KV v2 mount (default "secret")
+#   auth_mount: approle               # default "approle"
+#   role_id_file: /run/secrets/vault_role_id
+#   secret_id_file: /run/secrets/vault_secret_id
+#   ca_cert_file: /etc/ssl/vault-ca.pem
+
+# LDAP login (accounts and groups from the directory).
+# auth:
+#   ldap:
+#     enabled: true
+#     url: ldaps://ldap.example.com
+#     base_dn: ou=people,dc=example,dc=com
+#     user_filter: "(uid=%s)"              # default
+#     bind_dn: cn=admin,dc=example,dc=com  # optional; anonymous search if empty
+#     bind_password: ...
+#     group_base_dn: ou=groups,dc=example,dc=com  # optional; enables group roles
+#     group_user_attr: member              # default
+#     skip_tls_verify: false               # optional; ldaps only
+#     ca_file: /etc/strangsible/ldap-ca.pem   # optional; ldaps CA
+# OAuth2/OIDC login.
+#   oauth2:
+#     enabled: true
+#     client_id: strangsible
+#     client_secret: ...
+#     auth_url: https://idp.example.com/realms/strangsible/protocol/openid-connect/auth
+#     token_url: https://idp.example.com/realms/strangsible/protocol/openid-connect/token
+#     user_info_url: https://idp.example.com/realms/strangsible/protocol/openid-connect/userinfo
+#     scopes: [openid, profile, email]     # default
+#     redirect_url: https://strangsible.example.com/api/v1/login/oauth2/callback
+#     username_claim: preferred_username   # default
+#     groups_claim: groups                 # optional; enables group roles
+#     skip_tls_verify: false               # optional
+#     ca_file: /etc/strangsible/oauth2-ca.pem # optional
+#   roles:
+#     default: viewer      # fallback role; without this block every
+#                          # authenticated identity is an admin
+#     groups:
+#       ops: secret-manager  # group -> role
+
+# Run the API open (development only); unless set, at least one login
+# backend must be enabled or the server refuses to start.
+# auth_disable: true
