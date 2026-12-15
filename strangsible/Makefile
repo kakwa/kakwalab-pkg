@@ -22,8 +22,8 @@ LICENSE = GPLv3
 # Upstream git revision to build (no release tag for 0.0.0 yet)
 REVISION = 05cbb03f57b01a0840441210fcb3908e3bcca555
 
-# Only build on EL 9+, Debian 13+ and Ubuntu 26.04+
-SKIP = <:el:9 <:deb:13 <:ubu:26.04
+# Only build on EL 10+, Debian 13+ and Ubuntu 26.04+
+SKIP = <:el:10 <:deb:13 <:ubu:26.04
 
 # Allow network for Go module/toolchain and npm downloads
 COWBUILD_BUILD_ADDITIONAL_ARGS = --use-network yes
