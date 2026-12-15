@@ -40,7 +40,7 @@ jobs:
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Generate Matrix
@@ -60,7 +60,7 @@ jobs:
         include: ${{ fromJson(needs.generate-matrix.outputs.matrix) }}
     name: ${{ matrix.target }}:${{ matrix.arch }}:${{ matrix.dist }}:${{ matrix.host }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -98,6 +98,8 @@ jobs:
           . /etc/os-release
           if [ "${{ matrix.target }}" == "rpm" ];then wget -qO - https://kakwa.github.io/debian-rpm-build-tools/GPG-KEY.pub | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/debian-rpm-build-tools.gpg >/dev/null;fi
           if [ "${{ matrix.target }}" == "rpm" ];then echo "deb [arch=$(dpkg --print-architecture)] https://kakwa.github.io/debian-rpm-build-tools/deb.${VERSION_CODENAME}.$(dpkg --print-architecture)/ ${VERSION_CODENAME} main"  | sudo tee /etc/apt/sources.list.d/debian-rpm-build-tools.list ;fi
+          # Drop preinstalled Microsoft sources: no repo yet for new Ubuntu codenames (403)
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/azure-cli.list
           sudo apt update
           sudo apt install -y make debhelper reprepro cowbuilder wget
           sudo apt install -y binfmt-support qemu-utils qemu-user-binfmt qemu-system-arm qemu-system-misc qemu-system-ppc qemu-system-s390x
@@ -114,22 +116,22 @@ jobs:
 
       - name: Upload Build Artifacts
         if: ${{ github.event_name != 'pull_request' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: repo-${{ matrix.target }}-${{ matrix.arch }}-${{ matrix.dist }}
           path: ./out
           retention-days: 1
 
-  deploy:
-    needs: build
+  prepare-pages:
+    needs:
+      - check_repo
+      - build
+      - generate-matrix
     if: github.ref == 'refs/heads/main' && needs.check_repo.outputs.is_main_repo == 'false' && vars.REPO_WORKFLOW_DISABLED != 'true'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Download All Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: ./
       - name: move repositories content
@@ -140,11 +142,23 @@ jobs:
         with:
           FOLDER: ./
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./
+
+  # Separate deploy job: upload+deploy in one job races artifact visibility (actions/deploy-pages#451)
+  deploy:
+    needs:
+      - check_repo
+      - prepare-pages
+    if: github.ref == 'refs/heads/main' && needs.check_repo.outputs.is_main_repo == 'false' && vars.REPO_WORKFLOW_DISABLED != 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

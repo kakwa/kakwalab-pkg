@@ -41,8 +41,8 @@ process_dist_arch() {
     for dist_arch in $dist_arch_list; do
         # Select host based on architecture
         case $dist_arch in
-            *:arm*|*:aarch*) host="ubuntu-24.04-arm" ;;
-            *) host="ubuntu-latest" ;;
+            *:arm*|*:aarch*) host="ubuntu-26.04-arm" ;;
+            *) host="ubuntu-26.04" ;;
         esac
         echo "$host:$target:$dist_arch:$job_count"
     done
