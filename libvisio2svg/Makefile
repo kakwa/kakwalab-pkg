@@ -18,6 +18,10 @@ DESCRIPTION=$(SUMMARY)
 
 LICENSE=GPLv2
 
+# librevenge and libvisio were dropped from RHEL 10 and are not available
+# in EPEL 10 either (see https://bugzilla.redhat.org/show_bug.cgi?id=2315456)
+SKIP = >=:el:10
+
 ###############################################################################
 # Rule #
 ########
