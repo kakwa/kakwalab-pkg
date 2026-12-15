@@ -25,7 +25,7 @@ Requires: systemd
 
 %prep
 
-%setup -q -n %{pkgname}-%{version}
+%autosetup -p1 -n %{pkgname}-%{version}
 
 %build
 %cmake -DCMAKE_SKIP_RPATH=TRUE
