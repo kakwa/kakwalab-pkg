@@ -1,0 +1,20 @@
+Source: @NAME@
+Section: libs
+Priority: optional
+Maintainer: @MAINTAINER@ <@MAINTAINER_EMAIL@>
+Build-Depends:
+ debhelper (>= 12~),
+ cmake,
+ libpcre2-dev,
+ libjansson-dev
+Standards-Version: 4.6.2
+Homepage: @URL@
+
+Package: @NAME@
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: @SUMMARY@
+ @DESCRIPTION@
+ .
+ This package provides the libldfl shared library and the ldfl-cli wrapper
+ for running commands with LDFL rules via LD_PRELOAD.

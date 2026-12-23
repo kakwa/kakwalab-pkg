@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+
+include /usr/share/dpkg/architecture.mk
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	# CUnit is optional (tests only); unset it so CMake does not fail
+	# configuration with CUNIT_LIBRARY-NOTFOUND when libcunit1-dev is absent.
+	dh_auto_configure -- -DLIB_INSTALL_DIR=lib/$(DEB_HOST_MULTIARCH) -DCMAKE_SKIP_RPATH=TRUE -DBUILD_TESTS=OFF -DCUNIT_LIBRARY=
