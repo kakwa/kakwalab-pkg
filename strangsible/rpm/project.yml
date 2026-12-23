@@ -20,16 +20,21 @@
 #       url: https://github.com/kakwa/home.tf.git
 #       branch: main
 #       sync_interval: 15m        # optional: also pull on this interval
-#       ssh_key: homelab          # optional: name of an ssh_keys entry
-#     ssh_keys:
-#       - name: homelab
-#         private_key_file: /etc/strangsible/ssh/homelab.key
+#       ssh_key: homelab          # optional: name of an ssh.static_keys entry
+#     ssh:
+#       static_keys:
+#         - name: homelab
+#           private_key_file: /etc/strangsible/ssh/homelab.key
 
-# Optional root-level SSH settings shared by every project: host keys of
-# well-known git servers trusted up front (ed25519; verify fingerprints
-# against each provider's docs before pinning).
+# Optional root-level `ssh:` block with entries shared by every project:
+# known_host_keys (host keys of well-known git servers trusted up front,
+# ed25519; verify fingerprints against each provider's docs before
+# pinning), static_keys, user_cas (short-lived user certificate signing)
+# and host_cas (host-key verification sources). Shared entries are merged
+# into projects by default; a project can switch each list to its own
+# entries only with `ssh.modes` (merge or override).
 # ssh:
-#   wellknown_host_keys:
+#   known_host_keys:
 #     - host: github.com
 #       public_key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
 

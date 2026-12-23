@@ -20,7 +20,7 @@ DESCRIPTION = strangsible applies Ansible playbooks on a schedule and reports re
 LICENSE = GPLv3
 
 # Upstream git revision to build (no release tag for 0.0.0 yet)
-REVISION = 05cbb03f57b01a0840441210fcb3908e3bcca555
+REVISION = 20d91312c05529745932210ae43157c2a30433bd
 
 # Only build on EL 10+, Debian 13+ and Ubuntu 26.04+
 SKIP = <:el:10 <:deb:13 <:ubu:26.04

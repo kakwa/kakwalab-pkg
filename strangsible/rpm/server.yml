@@ -22,8 +22,12 @@ river_logs:
 database_logs:
   level: warn
 
-# Fallback cron schedule for playbooks that declare none (default "@every 15m").
+# Fallback cron schedule for playbooks that declare none (defaults "@every 15m").
 schedule: "@every 15m"
+
+# Window over which runs sharing the same schedule are spread (defaults 5m);
+# each job gets a stable offset derived from its name. 0s disables it.
+# schedule_jitter: 5m
 
 # Worker processes spawned per project (default 1); each owns one embedded
 # Ansible interpreter, so more workers allow more concurrent runs.
@@ -85,17 +89,6 @@ workdir: /var/lib/strangsible/workdir
 # host_cleanup:
 #   interval: 1h        # pruning job cadence
 #   delay: 720h         # 30 days
-
-# Optional Vault/OpenBao KV v2 backend for vault-type secrets (read-only;
-# active when addr is set). The AppRole must read the used KV paths.
-# vault:
-#   addr: https://vault.example.com   # required
-#   namespace: ""                     # optional
-#   kv: secret                        # KV v2 mount (default "secret")
-#   auth_mount: approle               # default "approle"
-#   role_id_file: /run/secrets/vault_role_id
-#   secret_id_file: /run/secrets/vault_secret_id
-#   ca_cert_file: /etc/ssl/vault-ca.pem
 
 # LDAP login (accounts and groups from the directory).
 # auth:
