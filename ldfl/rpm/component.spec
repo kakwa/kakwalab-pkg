@@ -14,6 +14,7 @@ BuildRoot: %{_tmppath}/%{pkgname}-%{_build_arch}-%{version}-%{release}-build
 
 BuildRequires: cmake
 BuildRequires: gcc
+BuildRequires: gcc-c++
 BuildRequires: pcre2-devel
 BuildRequires: jansson-devel
 Requires:      pcre2
